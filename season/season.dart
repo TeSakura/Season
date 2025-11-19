@@ -24,7 +24,7 @@ class SeasonScreen extends StatefulWidget {
 }
 
 class _SeasonScreenState extends State<SeasonScreen> {
-  // Cambodia season cycle (4 images)
+  
   final List<String> cambodiaImages = [
     "assets/summer.png",
     "assets/autumn.png",
@@ -34,7 +34,7 @@ class _SeasonScreenState extends State<SeasonScreen> {
 
   int cambodiaIndex = 0;
 
-  // When tapping Cambodia card → go to next season
+  
   void nextCambodiaSeason() {
     setState(() {
       cambodiaIndex = (cambodiaIndex + 1) % cambodiaImages.length;
@@ -59,7 +59,7 @@ class _SeasonScreenState extends State<SeasonScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                // ---------------- FRANCE (Static) ----------------
+                
                 buildSeasonCard(
                   imagePath: "assets/winter.png",
                   country: "FRANCE",
@@ -68,7 +68,7 @@ class _SeasonScreenState extends State<SeasonScreen> {
 
                 const SizedBox(width: 25),
 
-                // ---------------- CAMBODIA (Clickable) ----------------
+                
                 buildSeasonCard(
                   imagePath: cambodiaImages[cambodiaIndex],
                   country: "CAMBODIA",
@@ -82,11 +82,11 @@ class _SeasonScreenState extends State<SeasonScreen> {
     );
   }
 
-  // Reusable season card widget
+  
   Widget buildSeasonCard({
     required String imagePath,
     required String country,
-    VoidCallback? onTap, // null = not clickable
+    VoidCallback? onTap, 
   }) {
     Widget card = Container(
       width: 140,
@@ -108,10 +108,11 @@ class _SeasonScreenState extends State<SeasonScreen> {
       ),
     );
 
-    // If onTap == null → return non-clickable card
+    
     if (onTap == null) return card;
 
-    // If clickable → wrap with GestureDetector
+    
     return GestureDetector(onTap: onTap, child: card);
   }
 }
+
